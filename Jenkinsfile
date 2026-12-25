@@ -29,6 +29,23 @@ pipeline {
                 sh 'python3 -m unittest discover -s tests -v'
             }
         }
+        stage('Credential Demo') {
+    steps {
+        withCredentials([
+            string(
+                credentialsId: 'demo-api-token',
+                variable: 'DEMO_TOKEN'
+            )
+        ]) {
+            sh '''
+                test -n "$DEMO_TOKEN"
+
+                echo "Credential successfully injected!"
+                echo "The secret value is intentionally hidden."
+            '''
+        }
+    }
+}
 
         stage('Run') {
             steps {
